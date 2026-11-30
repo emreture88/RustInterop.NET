@@ -1,0 +1,26 @@
+[package]
+name = "olcum_ozet"
+version = "0.1.0"
+edition = "2024"
+description = "Ölçüm dizilerini özetleyen ve C arayüzü üzerinden .NET'e açılan örnek kütüphane"
+license = "MIT"
+publish = false
+
+[lib]
+# cdylib: .NET'in yükleyeceği paylaşımlı kütüphane (.so / .dylib / .dll).
+# rlib: `cargo test` ile yazdığımız entegrasyon testlerinin kütüphaneyi
+# normal bir Rust crate'i gibi kullanabilmesi için.
+crate-type = ["cdylib", "rlib"]
+
+# Bilerek hiç dış bağımlılık yok. CSV ayrıştırıcısı da elle yazıldı;
+# böylece derleme hızlı kalıyor ve C# tarafındaki eşi satır satır karşılaştırılabiliyor.
+[dependencies]
+
+[profile.release]
+# Tek derleme birimi ve LTO, kütüphanenin içindeki fonksiyonların
+# birbirine satır içi (inline) açılabilmesini sağlar.
+codegen-units = 1
+lto = true
+# "unwind" varsayılan değerdir; yine de açıkça yazıyoruz. "abort" seçilirse
+# catch_unwind hiçbir şey yakalayamaz ve panik bütün .NET sürecini öldürür.
+panic = "unwind"

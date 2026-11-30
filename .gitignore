@@ -1,0 +1,16 @@
+# Rust
+target/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+
+# Benchmark çıktıları (sonuçların özeti README'de)
+BenchmarkDotNet.Artifacts/
+benchmark-sonuclari/
+
+.DS_Store

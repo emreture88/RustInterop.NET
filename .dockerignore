@@ -1,0 +1,6 @@
+**/target/
+**/bin/
+**/obj/
+.git/
+benchmark-sonuclari/
+BenchmarkDotNet.Artifacts/

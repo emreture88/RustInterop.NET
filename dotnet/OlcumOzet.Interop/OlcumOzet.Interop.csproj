@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- LibraryImport kaynak üreticisi ve `fixed` ile işaretçi kullanımı için gerekli. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>OlcumOzet</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- XML belge yorumu eksik olan iç tipler için uyarı üretme. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Rust'ın derlediği yerel kütüphaneyi bu projenin çıktı klasörüne kopyalıyoruz.
+    CopyToOutputDirectory ile işaretlenen dosyalar, bu projeye başvuran projelerin
+    (örnek uygulama, testler, benchmark) çıktısına da kendiliğinden taşınır.
+
+    Varsayılan yer "cargo build (release)" çıktısıdır. Başka bir yerden almak için:
+      dotnet build /p:OlcumOzetYerelDizin=/baska/yol/
+  -->
+  <PropertyGroup>
+    <OlcumOzetYerelDizin Condition="'$(OlcumOzetYerelDizin)' == ''">$(MSBuildThisFileDirectory)../../rust/olcum_ozet/target/release/</OlcumOzetYerelDizin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Linux -->
+    <None Include="$(OlcumOzetYerelDizin)libolcum_ozet.so" Condition="Exists('$(OlcumOzetYerelDizin)libolcum_ozet.so')"
+          Link="libolcum_ozet.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <!-- macOS -->
+    <None Include="$(OlcumOzetYerelDizin)libolcum_ozet.dylib" Condition="Exists('$(OlcumOzetYerelDizin)libolcum_ozet.dylib')"
+          Link="libolcum_ozet.dylib" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <!-- Windows -->
+    <None Include="$(OlcumOzetYerelDizin)olcum_ozet.dll" Condition="Exists('$(OlcumOzetYerelDizin)olcum_ozet.dll')"
+          Link="olcum_ozet.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OlcumOzet.Tests" />
+  </ItemGroup>
+
+  <Target Name="YerelKutuphaneyiDenetle" BeforeTargets="Build"
+          Condition="!Exists('$(OlcumOzetYerelDizin)libolcum_ozet.so') And !Exists('$(OlcumOzetYerelDizin)libolcum_ozet.dylib') And !Exists('$(OlcumOzetYerelDizin)olcum_ozet.dll')">
+    <Warning Text="Rust kütüphanesi bulunamadı: $(OlcumOzetYerelDizin). Önce 'cargo build --release' çalıştırın; aksi halde çalışma anında DllNotFoundException alırsınız." />
+  </Target>
+
+</Project>

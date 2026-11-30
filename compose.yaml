@@ -1,0 +1,39 @@
+name: rustinterop
+
+# Kullanım:
+#   docker compose build
+#   docker compose run --rm ornek        # örnek uygulama
+#   docker compose run --rm rust-test    # cargo test
+#   docker compose run --rm test         # .NET xUnit testleri
+#   docker compose run --rm benchmark    # BenchmarkDotNet (birkaç dakika sürer)
+
+x-uygulama: &uygulama
+  image: rustinterop/uygulama:yerel
+  build:
+    context: .
+    target: uygulama
+
+services:
+  ornek:
+    <<: *uygulama
+
+  test:
+    <<: *uygulama
+    profiles: ["araclar"]
+    command: ["dotnet", "test", "RustInterop.sln", "-c", "Release", "--no-build"]
+
+  benchmark:
+    <<: *uygulama
+    profiles: ["araclar"]
+    entrypoint: ["dotnet", "run", "--project", "dotnet/OlcumOzet.Benchmark", "-c", "Release", "--", "--artifacts", "/sonuclar"]
+    command: ["--filter", "*"]
+    volumes:
+      - ./benchmark-sonuclari:/sonuclar
+
+  rust-test:
+    image: rustinterop/rust-derleme:yerel
+    profiles: ["araclar"]
+    build:
+      context: .
+      target: rust-derleme
+    command: ["cargo", "test", "--release"]

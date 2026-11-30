@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "dotnet", "dotnet", "{6D04CB9D-EE2A-4377-95AA-44A0F20172EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OlcumOzet.Ornek", "dotnet\OlcumOzet.Ornek\OlcumOzet.Ornek.csproj", "{3AAB8E17-366E-471D-BD8F-F23B7C9903C7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OlcumOzet.Tests", "dotnet\OlcumOzet.Tests\OlcumOzet.Tests.csproj", "{EBFB73B6-387B-4882-8D32-37B55A38D6B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OlcumOzet.Benchmark", "dotnet\OlcumOzet.Benchmark\OlcumOzet.Benchmark.csproj", "{1F3E9F76-63C9-4BB8-AA72-55D393C903CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OlcumOzet.Interop", "dotnet\OlcumOzet.Interop\OlcumOzet.Interop.csproj", "{841CE090-CC60-4570-8B91-2F3E2A3BC433}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3AAB8E17-366E-471D-BD8F-F23B7C9903C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3AAB8E17-366E-471D-BD8F-F23B7C9903C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3AAB8E17-366E-471D-BD8F-F23B7C9903C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3AAB8E17-366E-471D-BD8F-F23B7C9903C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBFB73B6-387B-4882-8D32-37B55A38D6B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBFB73B6-387B-4882-8D32-37B55A38D6B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBFB73B6-387B-4882-8D32-37B55A38D6B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBFB73B6-387B-4882-8D32-37B55A38D6B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F3E9F76-63C9-4BB8-AA72-55D393C903CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F3E9F76-63C9-4BB8-AA72-55D393C903CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F3E9F76-63C9-4BB8-AA72-55D393C903CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F3E9F76-63C9-4BB8-AA72-55D393C903CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{841CE090-CC60-4570-8B91-2F3E2A3BC433}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{841CE090-CC60-4570-8B91-2F3E2A3BC433}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{841CE090-CC60-4570-8B91-2F3E2A3BC433}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{841CE090-CC60-4570-8B91-2F3E2A3BC433}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3AAB8E17-366E-471D-BD8F-F23B7C9903C7} = {6D04CB9D-EE2A-4377-95AA-44A0F20172EB}
+		{EBFB73B6-387B-4882-8D32-37B55A38D6B5} = {6D04CB9D-EE2A-4377-95AA-44A0F20172EB}
+		{1F3E9F76-63C9-4BB8-AA72-55D393C903CC} = {6D04CB9D-EE2A-4377-95AA-44A0F20172EB}
+		{841CE090-CC60-4570-8B91-2F3E2A3BC433} = {6D04CB9D-EE2A-4377-95AA-44A0F20172EB}
+	EndGlobalSection
+EndGlobal
